@@ -1,0 +1,11 @@
+groups:
+  - name: nginx-alerts
+    rules:
+      - alert: NginxDown
+        expr: up{job="nginx-exporter"} == 0
+        for: 15s
+        labels:
+          severity: critical
+        annotations:
+          summary: "Nginx is DOWN"
+          description: "Nginx target has been unreachable for more than 15s."
